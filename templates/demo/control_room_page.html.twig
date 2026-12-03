@@ -1,0 +1,28 @@
+{#
+    The /demo page: an ordinary Twig template holding two independent live components.
+    Everything that moves on this page is done by them; there is no JavaScript written by hand.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}Demo: Live Components{% endblock %}
+
+{% block body %}
+    <div class="actions">
+        <h2 class="page-title">Demo: ce poate face un Live Component</h2>
+    </div>
+
+    <h3 class="demo-title">1. Camera de control a retelei de vanzari</h3>
+    <p class="demo-hint">
+        Scrie in cautare, bifeaza tipuri, muta un om la alt manager din arbore sau bifeaza randuri si
+        aplica o actiune: cifrele, graficele, arborele si tabelul se schimba impreuna.
+        Deschide pagina in doua ferestre alaturate: ce schimbi intr-una apare in cealalta in cateva secunde.
+    </p>
+    <twig:Demo:DemoControlRoomLiveComponent />
+
+    <h3 class="demo-title">2. Un document care se scrie singur</h3>
+    <p class="demo-hint">
+        Completeaza formularul din stanga: documentul din dreapta se completeaza pe masura ce scrii,
+        cu validare si valori calculate. Nimic nu se salveaza.
+    </p>
+    <twig:Demo:DemoContractLiveComponent />
+{% endblock %}

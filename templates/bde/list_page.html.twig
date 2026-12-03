@@ -1,0 +1,18 @@
+{#
+    The BDE page: an ordinary Twig template. It holds two independent live components:
+    the import (in the actions bar) and the list (below). When an import succeeds, the import
+    component emits an event and the list listens to it and re-renders itself.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}Administrare Retea BDE{% endblock %}
+
+{% block body %}
+    <div class="actions">
+        <a class="button" href="{{ path('bde_details') }}">+ Adauga BDE</a>
+        <twig:Bde:BdeImportLiveComponent />
+        <h2 class="page-title">Administrare Retea BDE</h2>
+    </div>
+
+    <twig:Bde:BdeListLiveComponent />
+{% endblock %}

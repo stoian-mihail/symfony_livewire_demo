@@ -1,0 +1,51 @@
+{#
+    One person in the organisation tree, followed by the people below them when the branch is
+    open. Included by DemoTreeComponent.html.twig and, for the levels below, by itself.
+    Receives: node, an array built by DemoControlRoomLiveComponent::treeNode().
+    Reads from the live component: movingId, this.moveTargets.
+#}
+{% set bde = node.bde %}
+
+<li id="tree-node-{{ bde.id }}">
+    <div class="node {{ bde.changedRecently ? 'flash' }}">
+        {# The arrow calls toggleBranch(id). The id travels in data-live-id-param. #}
+        {% if node.headcount > 0 %}
+            <button type="button" class="toggle" title="deschide / inchide"
+                    data-action="click->live#action" data-live-action-param="toggleBranch" data-live-id-param="{{ bde.id }}">
+                {{ node.expanded ? '&#9662;' : '&#9656;' }}
+            </button>
+        {% else %}
+            <span class="toggle"></span>
+        {% endif %}
+
+        <span class="name">{{ bde.name }}</span>
+        <span class="type">{{ bde.typeLabel }}</span>
+        {% if node.headcount > 0 %}
+            <span class="count">{{ node.headcount }} in subordine</span>
+        {% endif %}
+        <span class="limit">{{ (node.limit / 100)|number_format(0, '.', ',') }} lei</span>
+
+        {% if movingId == bde.id %}
+            {# norender: choosing a manager is only needed when "muta aici" is pressed. #}
+            <select data-model="norender|moveTargetId">
+                <option value="">-- alege managerul --</option>
+                {% for target in this.moveTargets %}
+                    <option value="{{ target.id }}">{{ target.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" class="small" data-action="click->live#action" data-live-action-param="confirmMove">muta aici</button>
+            <button type="button" class="small" data-action="click->live#action" data-live-action-param="cancelMove">renunta</button>
+        {% elseif bde.type < constant('App\\Entity\\SaleForce::TYPE_SALES_DIRECTOR') %}
+            <button type="button" class="small move"
+                    data-action="click->live#action" data-live-action-param="startMove" data-live-id-param="{{ bde.id }}">muta</button>
+        {% endif %}
+    </div>
+
+    {% if node.expanded %}
+        <ul>
+            {% for child in node.children %}
+                {{ include('components/demo/partials/DemoTreeNodeComponent.html.twig', {node: child}) }}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>

@@ -1,0 +1,25 @@
+{# Template of BdeImportLiveComponent.php: the import button and, once opened, the paste panel. #}
+<div class="import" {{ attributes }}>
+    <button type="button" class="button" {{ live_action('toggle') }}>Import BDE (.csv)</button>
+
+    {% if isOpen %}
+        <div class="frame panel"><div class="inner">
+            <label for="bdeImportCsv">
+                O linie per BDE: <code>nume,email,telefon,rol,email manager</code> (rol: bdem, rm, bdm, sd)
+            </label>
+            <textarea id="bdeImportCsv"
+                      placeholder="Popa Andrei,andrei.popa@example.ro,0722000111,bdem,radu.stan@example.ro"
+                      data-model="norender|csv"></textarea>
+
+            {% for error in errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+            {% if successMessage %}
+                <div class="success">{{ successMessage }}</div>
+            {% endif %}
+
+            <button type="button" class="button" {{ live_action('import') }}>Importa</button>
+            <span data-loading>Se importa...</span>
+        </div></div>
+    {% endif %}
+</div>

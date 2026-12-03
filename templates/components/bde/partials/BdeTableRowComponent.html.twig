@@ -1,0 +1,18 @@
+{#
+    One row of the BDE table. Included by BdeTableComponent.html.twig, inside its loop.
+    Receives: bde, the SaleForce entity of the current row.
+#}
+
+<tr>
+    <td>{{ bde.id }}</td>
+    <td>{{ bde.navisionCode }}</td>
+    <td>{{ bde.name }}</td>
+    <td>{{ bde.email }}</td>
+    <td>{{ bde.phone }}</td>
+    <td>{{ bde.typeLabel }}</td>
+    <td>{{ bde.manager ? bde.manager.name : '-' }}</td>
+    <td>{{ (bde.limitaColectare / 100)|number_format(2) }}</td>
+    <td>{{ bde.marcaAngajat }}</td>
+    <td>{{ bde.isActive ? 'active' : 'inactive' }}</td>
+    <td><a class="edit" href="{{ path('bde_details', {id: bde.id}) }}" title="detalii bde {{ bde.name }}">&#9998;</a></td>
+</tr>

@@ -1,0 +1,21 @@
+{#
+    Template of DemoControlRoomLiveComponent.php.
+
+    data-poll asks the server for a fresh render every 2 seconds. That is what makes a change
+    done in another browser window appear here: nobody pushes anything, this window just asks.
+
+    The partials are plain includes and read this component directly (`this`, the LiveProps).
+#}
+<div {{ attributes }} data-poll="delay(2000)|$render">
+    {{ include('components/demo/partials/DemoFiltersComponent.html.twig') }}
+
+    {{ include('components/demo/partials/DemoTotalsComponent.html.twig') }}
+
+    {{ include('components/demo/partials/DemoChartsComponent.html.twig') }}
+
+    <div class="demo-columns">
+        {{ include('components/demo/partials/DemoTreeComponent.html.twig') }}
+
+        {{ include('components/demo/partials/DemoTableComponent.html.twig') }}
+    </div>
+</div>

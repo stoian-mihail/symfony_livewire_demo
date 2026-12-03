@@ -1,0 +1,91 @@
+{# Template of BdeDetailsLiveComponent.php. #}
+<div {{ attributes }}>
+    <div class="actions">
+        <a class="button" href="{{ path('bde_list') }}">Lista BDE</a>
+        <h2 class="page-title">Detalii BDE{{ id ? ': ' ~ name }}</h2>
+    </div>
+
+    {% if errors %}
+        <div class="message error">
+            {% for error in errors %}{{ error }}<br>{% endfor %}
+        </div>
+    {% endif %}
+
+    {# Submitting calls the save() LiveAction. #}
+    <form class="frame details" data-action="submit->live#action:prevent" data-live-action-param="save">
+    <div class="inner">
+
+        {# norender: these values are only needed when saving, so typing does not trigger a request. #}
+        <div class="field">
+            <label for="name">Nume:</label>
+            <input id="name" type="text" data-model="norender|name">
+        </div>
+        <div class="field">
+            <label for="email">Adresa Email:</label>
+            <input id="email" type="email" data-model="norender|email">
+        </div>
+        <div class="field">
+            <label for="phone">Telefon:</label>
+            <input id="phone" type="text" data-model="norender|phone">
+        </div>
+
+        {# No norender here: changing the type re-renders the component, which refreshes the managers and roles below. #}
+        <div class="field">
+            <label for="type">Rol:</label>
+            <select id="type" data-model="type">
+                <option value="">-- Selecteaza un rol --</option>
+                {% for typeValue, typeLabel in constant('App\\Entity\\SaleForce::TYPE_LABELS') %}
+                    <option value="{{ typeValue }}" {{ typeValue == type ? 'selected' }}>{{ typeLabel }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="managerId">Manager:</label>
+            <select id="managerId" data-model="norender|managerId" data-loading="addAttribute(disabled)">
+                {% for manager in this.managerChoices %}
+                    <option value="{{ manager.id }}" {{ manager.id == managerId ? 'selected' }}>
+                        {{ manager.name }} ({{ manager.typeLabel }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="limitaColectare">Limita colectare:</label>
+            <input id="limitaColectare" type="number" step="0.01"
+                   data-model="norender|limitaColectare" {{ id is null ? 'disabled' }}>
+        </div>
+        <div class="field">
+            <label for="marcaAngajat">Marca Angajat:</label>
+            <input id="marcaAngajat" type="text" data-model="norender|marcaAngajat">
+        </div>
+        <div class="field">
+            <label for="isActive">Activ:</label>
+            <span><input id="isActive" type="checkbox" data-model="norender|isActive"></span>
+        </div>
+
+        {# Checkboxes bound to the same array LiveProp: each ticked value is added to `roles`. #}
+        <div class="field">
+            <div class="label">Rol aditional:</div>
+            <div>
+            {% for role, roleLabel in this.roleChoices %}
+                <span>
+                    <input id="role_{{ role }}" type="checkbox"
+                           data-model="norender|roles[]" value="{{ role }}">
+                    <label for="role_{{ role }}">{{ roleLabel }}</label>
+                </span>
+            {% endfor %}
+            </div>
+        </div>
+
+        <div class="field">
+            <span></span>
+            <span>
+                <button class="button" type="submit">Salveaza</button>
+                <span data-loading>Se incarca...</span>
+            </span>
+        </div>
+    </div>
+    </form>
+</div>

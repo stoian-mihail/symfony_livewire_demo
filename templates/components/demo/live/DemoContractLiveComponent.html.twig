@@ -1,0 +1,65 @@
+{#
+    Template of DemoContractLiveComponent.php: the form on the left, the document on the right.
+    Every field is bound with data-model, so each change re-renders both halves.
+#}
+{% set errors = this.errors %}
+
+<div {{ attributes }} class="demo-columns">
+    <div class="frame demo-form"><div class="inner">
+        <div class="chart-title">Date contract</div>
+
+        {# The progress bar is a <div> whose width comes from this.completedFields. #}
+        <div class="chart-track progress"><span class="chart-bar" style="width: {{ this.completedFields * 100 / 6 }}%"></span></div>
+        <div class="demo-empty">{{ this.completedFields }} din 6 campuri completate corect</div>
+
+        <div class="field">
+            <label for="contractBde">BDE:</label>
+            <select id="contractBde" data-model="bdeId">
+                <option value="">-- alege --</option>
+                {% for choice in this.bdeChoices %}
+                    <option value="{{ choice.id }}" {{ choice.id == bdeId ? 'selected' }}>{{ choice.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {# debounce(150): the document follows the typing almost letter by letter. #}
+        <div class="field">
+            <label for="contractMerchant">Comerciant:</label>
+            <input id="contractMerchant" type="text" data-model="debounce(150)|merchantName">
+        </div>
+        <div class="field">
+            <label for="contractFiscalCode">Cod fiscal:</label>
+            <span>
+                <input id="contractFiscalCode" type="text" data-model="debounce(150)|fiscalCode">
+                {% if errors.fiscalCode is defined %}<div class="error">{{ errors.fiscalCode }}</div>{% endif %}
+            </span>
+        </div>
+        <div class="field">
+            <label for="contractAddress">Adresa:</label>
+            <input id="contractAddress" type="text" data-model="debounce(150)|address">
+        </div>
+        <div class="field">
+            <label for="contractCommission">Comision (%):</label>
+            <span>
+                <input id="contractCommission" type="text" data-model="debounce(150)|commissionPercent">
+                {% if errors.commissionPercent is defined %}<div class="error">{{ errors.commissionPercent }}</div>{% endif %}
+            </span>
+        </div>
+        <div class="field">
+            <label for="contractStart">Data inceperii:</label>
+            <span>
+                <input id="contractStart" type="date" data-model="startDate">
+                {% if errors.startDate is defined %}<div class="error">{{ errors.startDate }}</div>{% endif %}
+            </span>
+        </div>
+        <div class="field">
+            <label for="contractMonths">Durata (luni):</label>
+            <span>
+                <input id="contractMonths" type="text" data-model="debounce(150)|months">
+                {% if errors.months is defined %}<div class="error">{{ errors.months }}</div>{% endif %}
+            </span>
+        </div>
+    </div></div>
+
+    {{ include('components/demo/partials/DemoContractDocumentComponent.html.twig', {errors: errors}) }}
+</div>

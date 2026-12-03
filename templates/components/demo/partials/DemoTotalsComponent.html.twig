@@ -1,0 +1,24 @@
+{#
+    The four totals of the control room. Included by DemoControlRoomLiveComponent.html.twig.
+    Reads from it: this.totals.
+#}
+{% set totals = this.totals %}
+
+<div class="demo-totals">
+    <div class="frame"><div class="inner">
+        <div class="number">{{ totals.active }}</div>
+        <div class="caption">activi</div>
+    </div></div>
+    <div class="frame"><div class="inner">
+        <div class="number">{{ totals.inactive }}</div>
+        <div class="caption">inactivi</div>
+    </div></div>
+    <div class="frame"><div class="inner">
+        <div class="number">{{ totals.managers }}</div>
+        <div class="caption">manageri cu oameni in subordine</div>
+    </div></div>
+    <div class="frame"><div class="inner">
+        <div class="number">{{ (totals.limit / 100)|number_format(0, '.', ',') }} lei</div>
+        <div class="caption">limita de colectare, total activi</div>
+    </div></div>
+</div>

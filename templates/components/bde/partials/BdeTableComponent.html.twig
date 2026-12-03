@@ -1,0 +1,29 @@
+{#
+    The BDE table. Included by BdeListLiveComponent.html.twig.
+    Reads from it: this.rows, variabila_de_test.
+#}
+
+<button style="border: 1px solid black;"> <span data-action="click->live#action" data-live-action-param="schimbaNumele">{{ variabila_de_test }}</span></button>
+
+
+{# data-loading: dims the table while the live component is re-rendering. #}
+<table class="listing" data-loading="addClass(loading)">
+    <tr>
+        <th>ID</th>
+        <th>Navision Code</th>
+        <th>Nume</th>
+        <th>Email</th>
+        <th>Telefon</th>
+        <th>Tip</th>
+        <th>Manager</th>
+        <th>Limita Colectare</th>
+        <th>Marca Angajat</th>
+        <th>Status</th>
+        <th>Editare</th>
+    </tr>
+    {% for bde in this.rows %}
+        {{ include('components/bde/partials/BdeTableRowComponent.html.twig', {bde: bde}) }}
+    {% else %}
+        <tr><td colspan="11">Niciun rezultat.</td></tr>
+    {% endfor %}
+</table>

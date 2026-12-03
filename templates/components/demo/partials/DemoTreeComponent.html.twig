@@ -1,0 +1,12 @@
+{#
+    The organisation tree of the control room. Included by DemoControlRoomLiveComponent.html.twig.
+    Reads from it: this.tree.
+#}
+<div class="frame demo-tree"><div class="inner">
+    <div class="chart-title">Arborele retelei (activi)</div>
+    <ul>
+        {% for node in this.tree %}
+            {{ include('components/demo/partials/DemoTreeNodeComponent.html.twig', {node: node}) }}
+        {% endfor %}
+    </ul>
+</div></div>

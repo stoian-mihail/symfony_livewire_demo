@@ -1,0 +1,33 @@
+{#
+    The two bar charts of the control room. Included by DemoControlRoomLiveComponent.html.twig.
+    Reads from it: this.typeChart, this.managerChart.
+
+    A bar is a plain <div> whose width is a percentage calculated on the server. The stylesheet
+    animates width changes, so when a re-render brings a new percentage the bar glides to it.
+    Each bar has an id: that is how the page knows it is the same bar as before, only changed.
+#}
+<div class="demo-charts">
+    <div class="frame"><div class="inner">
+        <div class="chart-title">Activi pe tip</div>
+        {% for bar in this.typeChart %}
+            <div class="chart-row" id="type-bar-{{ bar.id }}">
+                <span class="chart-label">{{ bar.label }}</span>
+                <span class="chart-track"><span class="chart-bar" style="width: {{ bar.percent }}%"></span></span>
+                <span class="chart-value">{{ bar.value }}</span>
+            </div>
+        {% endfor %}
+    </div></div>
+
+    <div class="frame"><div class="inner">
+        <div class="chart-title">Manageri dupa limita de colectare a echipei</div>
+        {% for bar in this.managerChart %}
+            <div class="chart-row" id="manager-bar-{{ bar.id }}">
+                <span class="chart-label">{{ bar.label }}</span>
+                <span class="chart-track"><span class="chart-bar alt" style="width: {{ bar.percent }}%"></span></span>
+                <span class="chart-value">{{ (bar.value / 100)|number_format(0, '.', ',') }}</span>
+            </div>
+        {% else %}
+            <div class="demo-empty">Niciun rezultat.</div>
+        {% endfor %}
+    </div></div>
+</div>

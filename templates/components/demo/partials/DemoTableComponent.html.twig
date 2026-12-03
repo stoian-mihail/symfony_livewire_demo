@@ -1,0 +1,52 @@
+{#
+    The table with bulk actions of the control room. Included by DemoControlRoomLiveComponent.html.twig.
+    Reads from it: this.tableRows, this.filtered, this.bulkTargets, selectedIds, message.
+#}
+<div class="demo-table">
+    <div class="frame bulk"><div class="inner">
+        <strong>{{ selectedIds|length }} selectati</strong>
+
+        <button type="button" class="small" data-action="click->live#action" data-live-action-param="bulkDeactivate"
+                {{ selectedIds ? '' : 'disabled' }}>dezactiveaza</button>
+        <button type="button" class="small" data-action="click->live#action" data-live-action-param="bulkActivate"
+                {{ selectedIds ? '' : 'disabled' }}>activeaza</button>
+
+        <select data-model="norender|bulkManagerId">
+            <option value="">-- muta la managerul --</option>
+            {% for target in this.bulkTargets %}
+                <option value="{{ target.id }}">{{ target.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="button" class="small" data-action="click->live#action" data-live-action-param="bulkMove"
+                {{ selectedIds ? '' : 'disabled' }}>muta</button>
+
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+    </div></div>
+
+    <table class="listing">
+        <tr>
+            <th></th>
+            <th>Nume</th>
+            <th>Tip</th>
+            <th>Manager</th>
+            <th>Limita Colectare</th>
+            <th>Status</th>
+        </tr>
+        {% for bde in this.tableRows %}
+            <tr id="table-row-{{ bde.id }}" class="{{ bde.changedRecently ? 'flash' }} {{ bde.isActive ? '' : 'inactive' }}">
+                {# Ticking a box adds the row's id to the `selectedIds` LiveProp and re-renders, so the counter above follows. #}
+                <td><input type="checkbox" data-model="selectedIds[]" value="{{ bde.id }}" {{ bde.id in selectedIds ? 'checked' }}></td>
+                <td>{{ bde.name }}</td>
+                <td>{{ bde.typeLabel }}</td>
+                <td>{{ bde.manager ? bde.manager.name : '-' }}</td>
+                <td>{{ (bde.limitaColectare / 100)|number_format(2) }}</td>
+                <td>{{ bde.isActive ? 'active' : 'inactive' }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Niciun rezultat.</td></tr>
+        {% endfor %}
+    </table>
+    <div class="demo-empty">primele {{ this.tableRows|length }} din {{ this.filtered|length }} rezultate</div>
+</div>

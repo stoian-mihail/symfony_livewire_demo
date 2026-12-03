@@ -1,0 +1,16 @@
+{#
+    Template of BdeListLiveComponent.php. `this` is the component object; its LiveProps are plain variables.
+    {{ attributes }} on the root element is required: it carries the component state.
+
+    The partials below are plain includes: pieces of this template cut out for readability.
+    An included template sees every variable of this one (`this`, the LiveProps), so nothing
+    is passed to it. Because its HTML ends up inside this root element, the data-model and
+    data-action attributes it contains talk to THIS live component.
+#}
+<div {{ attributes }}>
+    {{ include('components/bde/partials/BdeTableFilterComponent.html.twig') }}
+
+    {{ include('components/bde/partials/BdeTableComponent.html.twig') }}
+
+    {{ include('components/bde/partials/BdeTablePaginationComponent.html.twig') }}
+</div>

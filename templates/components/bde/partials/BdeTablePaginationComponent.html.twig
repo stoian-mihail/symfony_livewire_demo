@@ -1,0 +1,41 @@
+{#
+    Page links and the "rows per page" dropdown, shown under the BDE table.
+    Included by BdeListLiveComponent.html.twig.
+    Reads from it: this.currentPage, this.lastPage, this.totalRows, this.rowsPerPage, this.rowsPerPageChoices.
+#}
+
+{# Read once into local variables: each this.xxx below would otherwise run the count query again. #}
+{% set currentPage = this.currentPage %}
+{% set lastPage = this.lastPage %}
+
+<div class="pagination">
+    <span>{{ this.totalRows }} rezultate, pagina {{ currentPage }} din {{ lastPage }}</span>
+
+    {# Each link calls the goToPage() LiveAction with the page it stands for. #}
+    <span class="pages">
+        {% if currentPage > 1 %}
+            <button type="button" {{ live_action('goToPage', {page: 1}) }}>&laquo;</button>
+            <button type="button" {{ live_action('goToPage', {page: currentPage - 1}) }}>&lsaquo;</button>
+        {% endif %}
+
+        {# The current page with up to two pages on each side. #}
+        {% for page in max(1, currentPage - 2)..min(lastPage, currentPage + 2) %}
+            <button type="button" class="{{ page == currentPage ? 'selected' }}" {{ live_action('goToPage', {page: page}) }}>{{ page }}</button>
+        {% endfor %}
+
+        {% if currentPage < lastPage %}
+            <button type="button" {{ live_action('goToPage', {page: currentPage + 1}) }}>&rsaquo;</button>
+            <button type="button" {{ live_action('goToPage', {page: lastPage}) }}>&raquo;</button>
+        {% endif %}
+    </span>
+
+    {# No "norender" here: choosing a value re-renders the list at once. #}
+    <label>
+        Randuri pe pagina:
+        <select data-model="rowsPerPage">
+            {% for choice in this.rowsPerPageChoices %}
+                <option value="{{ choice }}" {{ choice == this.rowsPerPage ? 'selected' }}>{{ choice }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</div>

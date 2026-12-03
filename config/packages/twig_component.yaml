@@ -1,0 +1,6 @@
+twig_component:
+    defaults:
+        # Live component classes live in src/Live/<Feature>/. A class App\Live\Bde\BdeListLiveComponent
+        # is used in a template as <twig:Bde:BdeListLiveComponent />, and names its own template
+        # (templates/components/bde/live/...) on its #[AsLiveComponent] attribute.
+        App\Live\: 'components/'

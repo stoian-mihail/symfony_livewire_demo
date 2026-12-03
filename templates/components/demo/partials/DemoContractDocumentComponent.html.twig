@@ -1,0 +1,49 @@
+{#
+    The document of the contract demo. Included by DemoContractLiveComponent.html.twig.
+    Receives: errors. Reads from the live component: its LiveProps, this.bde, this.start, this.end.
+    A value that is missing or wrong is shown as a dotted gap.
+#}
+{% set bde = this.bde %}
+{% set gap = '<span class="gap">..............</span>' %}
+
+<div class="demo-document">
+    <h4>CONTRACT DE COLABORARE (DEMO)</h4>
+
+    <p>
+        Incheiat intre <strong>Societatea Demo SRL</strong>, reprezentata prin
+        {% if bde %}<strong>{{ bde.name }}</strong> ({{ bde.email }}, tel. {{ bde.phone }}){% else %}{{ gap|raw }}{% endif %},
+        si comerciantul
+        {% if merchantName|trim %}<strong>{{ merchantName }}</strong>{% else %}{{ gap|raw }}{% endif %},
+        cod fiscal
+        {% if fiscalCode|trim and errors.fiscalCode is not defined %}<strong>{{ fiscalCode }}</strong>{% else %}{{ gap|raw }}{% endif %},
+        cu sediul in
+        {% if address|trim %}<strong>{{ address }}</strong>{% else %}{{ gap|raw }}{% endif %}.
+    </p>
+
+    <p>
+        <strong>Art. 1.</strong> Comerciantul primeste un comision de
+        {% if commissionPercent|trim and errors.commissionPercent is not defined %}<strong>{{ commissionPercent }}%</strong>{% else %}{{ gap|raw }}{% endif %}
+        din valoarea tranzactiilor procesate.
+        {% if commissionPercent|trim and errors.commissionPercent is not defined %}
+            La tranzactii de 10,000 lei pe luna, aceasta inseamna <strong>{{ (10000 * commissionPercent / 100)|number_format(2) }} lei</strong> pe luna.
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Art. 2.</strong> Contractul intra in vigoare la
+        {% if this.start %}<strong>{{ this.start|date('d.m.Y') }}</strong>{% else %}{{ gap|raw }}{% endif %}
+        si este valabil
+        {% if errors.months is not defined %}<strong>{{ months }} luni</strong>{% else %}{{ gap|raw }}{% endif %},
+        pana la
+        {% if this.end %}<strong>{{ this.end|date('d.m.Y') }}</strong>{% else %}{{ gap|raw }}{% endif %}.
+    </p>
+
+    {% if bde and bde.manager %}
+        <p><strong>Art. 3.</strong> Persoana de contact pentru escaladari este <strong>{{ bde.manager.name }}</strong> ({{ bde.manager.typeLabel }}).</p>
+    {% endif %}
+
+    <div class="signatures">
+        <span>Societatea Demo SRL<br>{{ bde ? bde.name : '' }}</span>
+        <span>Comerciant<br>{{ merchantName }}</span>
+    </div>
+</div>

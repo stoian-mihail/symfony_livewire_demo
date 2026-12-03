@@ -1,0 +1,86 @@
+{#
+    Filter panel of the BDE list. Included by BdeListLiveComponent.html.twig.
+    Reads from it: this.activeFilters, onlyInactive, filterError.
+    It holds no state: every input and button below drives the live component.
+#}
+<div class="frame filters">
+    <div class="inner">
+        {# <details> is plain HTML: the browser opens and closes the panel itself, no request, no script. #}
+        <details>
+            <summary>
+                <span class="when-closed">Filtreaza rezultatele</span>
+                <span class="when-open">Filtre disponibile</span>
+            </summary>
+
+            <div class="info">Un filtru poate fi aplicat de mai multe ori, rezultatele fiind filtrate folosind operatorul SAU.</div>
+
+            {# Submitting the form calls the search() LiveAction; :prevent stops the normal page submit. #}
+            <form data-action="live#action:prevent" data-live-action-param="search">
+                {#
+                    data-model binds the input to a LiveProp of the live component. "norender" means: remember
+                    the typed value but do not ask the server to re-render on every keystroke; it is
+                    sent along with the next action (here: the form submit).
+                #}
+                <div class="fields">
+                    <label for="newId">ID:</label>
+                    <input id="newId" type="text" data-model="norender|newId">
+                    <label for="newNavisionCode">Navision Code:</label>
+                    <input id="newNavisionCode" type="text" data-model="norender|newNavisionCode">
+
+                    <label for="newName">Nume:</label>
+                    <input id="newName" type="text" data-model="norender|newName">
+                    <label for="newEmail">Email:</label>
+                    <input id="newEmail" type="text" data-model="norender|newEmail">
+
+                    <label for="newPhone">Telefon:</label>
+                    <input id="newPhone" type="text" data-model="norender|newPhone">
+                    <label for="newType">Tip:</label>
+                    <select id="newType" data-model="norender|newType">
+                        <option value=""></option>
+                        {% for typeValue, typeLabel in constant('App\\Entity\\SaleForce::TYPE_LABELS') %}
+                            <option value="{{ typeValue }}">{{ typeLabel }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="newManager">Manager:</label>
+                    <input id="newManager" type="text" data-model="norender|newManager">
+                    <label for="newLimitaColectare">Limita Colectare:</label>
+                    <input id="newLimitaColectare" type="text" data-model="norender|newLimitaColectare">
+
+                    <label for="newMarcaAngajat">Marca Angajat:</label>
+                    <input id="newMarcaAngajat" type="text" data-model="norender|newMarcaAngajat">
+                    <label for="newOnlyInactive">Inactive:</label>
+                    <span><input id="newOnlyInactive" type="checkbox" data-model="norender|newOnlyInactive"></span>
+                </div>
+                {% if filterError %}
+                    <div class="error">{{ filterError }}</div>
+                {% endif %}
+                <div class="search">
+                    <button class="button" type="submit">Cauta</button>
+                </div>
+            </form>
+        </details>
+
+        {# Active filters, one card per value. live_action() writes the attributes that call the LiveAction. #}
+        {% if this.activeFilters or onlyInactive %}
+            <div class="active-filters">
+                {% for activeFilter in this.activeFilters %}
+                    <div class="frame active-filter"><div class="inner">
+                        <div class="filter-title">{{ activeFilter.label }}</div>
+                        {{ activeFilter.value }}
+                        <button type="button" class="delete" title="Sterge filtru"
+                                {{ live_action('removeFilter', {filter: activeFilter.filter, index: activeFilter.index}) }}>&#10005;</button>
+                    </div></div>
+                {% endfor %}
+                {% if onlyInactive %}
+                    <div class="frame active-filter"><div class="inner">
+                        <div class="filter-title">Status</div>
+                        inactive
+                        <button type="button" class="delete" title="Sterge filtru" {{ live_action('removeInactiveFilter') }}>&#10005;</button>
+                    </div></div>
+                {% endif %}
+                <button type="button" class="reset" {{ live_action('clearFilters') }}>sterge filtre</button>
+            </div>
+        {% endif %}
+    </div>
+</div>

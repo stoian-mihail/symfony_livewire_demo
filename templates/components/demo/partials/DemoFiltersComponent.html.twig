@@ -1,0 +1,23 @@
+{#
+    Search box and type checkboxes of the control room. Included by DemoControlRoomLiveComponent.html.twig.
+    Reads from it: types (to tick the boxes).
+#}
+<div class="frame demo-filters"><div class="inner">
+    {#
+        No "Cauta" button: data-model sends the value while you type. debounce(250) waits for a
+        250 ms pause in typing before each request, so fast typing sends one request, not ten.
+    #}
+    <label for="demoSearch">Cauta:</label>
+    <input id="demoSearch" type="text" placeholder="nume, email sau cod Navision" data-model="debounce(250)|search">
+
+    {# Checkboxes bound to the same array LiveProp: each ticked value is added to `types`. #}
+    {% for typeValue, typeLabel in constant('App\\Entity\\SaleForce::TYPE_LABELS') %}
+        <label class="check">
+            <input type="checkbox" data-model="types[]" value="{{ typeValue }}" {{ typeValue in types ? 'checked' }}>
+            {{ typeLabel }}
+        </label>
+    {% endfor %}
+
+    {# data-loading without a value: this element is shown only while a request is running. #}
+    <span class="demo-loading" data-loading>se actualizeaza...</span>
+</div></div>

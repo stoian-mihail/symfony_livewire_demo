@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Back office demo{% endblock %}</title>
+        {{ importmap('app') }}
+    </head>
+    <body>
+        <div class="top-strip">
+            <span>app version: demo</span>
+            <span>Buna ziua, Utilizator DEMO | <a href="#">Delogare</a></span>
+        </div>
+
+        {# Main menu. Only "Urmarire contracte" and "Demo" lead somewhere; the rest are placeholders. #}
+        <div class="header">
+            <div class="logo">back office</div>
+            <ul class="link-menu">
+                <li><a href="#">Noduri</a></li>
+                <li><a href="#">Tranzactii</a></li>
+                <li><a href="#">Terminale</a></li>
+                <li><a href="#">Configurari</a></li>
+                <li><a href="#">Actiuni speciale</a></li>
+                <li><a href="#">Eventum</a></li>
+                <li><a href="#">Sistem</a></li>
+                <li><a href="#">CCUI</a></li>
+                <li class="{{ app.request.pathInfo starts with '/bde' ? 'current' }}"><a href="{{ path('bde_list') }}">Urmarire contracte</a></li>
+                <li><a href="#">Wind</a></li>
+                <li><a href="#">Todo &amp; Leads</a></li>
+                <li><a href="#">Learning platform</a></li>
+                <li><a href="#">Deconturi</a></li>
+                <li><a href="#">Calculator profit</a></li>
+                <li class="{{ app.request.pathInfo starts with '/demo' ? 'current' }}"><a href="{{ path('demo_control_room') }}">Demo</a></li>
+            </ul>
+        </div>
+
+        <div class="container">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="message {{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </div>
+    </body>
+</html>
